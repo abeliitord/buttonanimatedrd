@@ -1,0 +1,615 @@
+ 
+        /* Estilos generales */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            gap: 30px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 1000px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            outline: none;
+            min-width: 180px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Botón 1: Deslizamiento de color */
+        .btn-1 {
+            background-color: #ff6b6b;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-1:hover {
+            background-color: #ff8e8e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-1:active {
+            transform: translateY(-1px);
+        }
+
+        /* Botón 2: Pulsación */
+        .btn-2 {
+            background-color: #48dbfb;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(72, 219, 251, 0.3);
+        }
+
+        .btn-2:hover {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Botón 3: Borde animado */
+        .btn-3 {
+            background-color: #1dd1a1;
+            border-radius: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-3:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid #1dd1a1;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-3:hover:before {
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-color: #10ac84;
+        }
+
+        /* Botón 4: Efecto de llenado */
+        .btn-4 {
+            background-color: transparent;
+            color: #ff9f43;
+            border: 2px solid #ff9f43;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .btn-4:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: #ff9f43;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-4:hover {
+            color: white;
+        }
+
+        .btn-4:hover:after {
+            width: 100%;
+        }
+
+        /* Botón 5: Flip 3D */
+        .btn-5 {
+            background-color: #5f27cd;
+            perspective: 1000px;
+            border-radius: 8px;
+        }
+
+        .btn-5-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn-5:hover .btn-5-inner {
+            transform: rotateX(180deg);
+        }
+
+        .btn-5-front, .btn-5-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-5-back {
+            background-color: #341f97;
+            transform: rotateX(180deg);
+        }
+
+        /* Botón 6: Onda */
+        .btn-6 {
+            background-color: #00d2d3;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .btn-6:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .btn-6:hover:after {
+            transform: translateX(100%);
+        }
+
+        /* Botón 7: Esquina resaltada */
+        .btn-7 {
+            background-color: #576574;
+            clip-path: polygon(0 0, 100% 0, 100% 65%, 90% 100%, 0 100%);
+            border-radius: 0;
+        }
+
+        .btn-7:hover {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 90% 100%, 0 100%);
+        }
+
+        /* Botón 8: Botón con sombras */
+        .btn-8 {
+            background-color: #ff9ff3;
+            border-radius: 12px;
+            box-shadow: 0 0 0 0 rgba(255, 159, 243, 0.7);
+            animation: btn8-pulse 1.5s infinite;
+        }
+
+        @keyframes btn8-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 159, 243, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 159, 243, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 159, 243, 0); }
+        }
+
+        /* Botón 9: Botón que gira */
+        .btn-9 {
+            background-color: #feca57;
+            border-radius: 50px;
+            transition: all 0.5s ease;
+        }
+
+        .btn-9:hover {
+            transform: rotate(360deg);
+            background-color: #ff9f43;
+        }
+
+        /* Botón 10: Glitch */
+        .btn-10 {
+            background-color: #ff4757;
+            border-radius: 8px;
+        }
+
+        .btn-10:hover {
+            animation: glitch 0.4s linear 2;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Botón 11: Neon */
+        .btn-11 {
+            background-color: transparent;
+            color: #0ff0fc;
+            border: 2px solid #0ff0fc;
+            border-radius: 8px;
+            text-shadow: 0 0 5px #0ff0fc;
+            box-shadow: 0 0 10px #0ff0fc, inset 0 0 10px #0ff0fc;
+        }
+
+        .btn-11:hover {
+            animation: neonPulse 1.5s infinite;
+        }
+
+        @keyframes neonPulse {
+            0% { box-shadow: 0 0 10px #0ff0fc, inset 0 0 10px #0ff0fc; }
+            50% { box-shadow: 0 0 20px #0ff0fc, inset 0 0 20px #0ff0fc; }
+            100% { box-shadow: 0 0 10px #0ff0fc, inset 0 0 10px #0ff0fc; }
+        }
+
+        /* Botón 12: Diagonal Fill */
+        .btn-12 {
+            background: linear-gradient(to bottom right, transparent 50%, #9c88ff 50%);
+            background-size: 200% 200%;
+            background-position: right bottom;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.5s ease;
+        }
+
+        .btn-12:hover {
+            background-position: left top;
+        }
+
+        /* Botón 13: Rubber Band */
+        .btn-13 {
+            background-color: #ff7979;
+            border-radius: 8px;
+        }
+
+        .btn-13:hover {
+            animation: rubberBand 0.8s;
+        }
+
+        @keyframes rubberBand {
+            0% { transform: scale(1); }
+            30% { transform: scaleX(1.25) scaleY(0.75); }
+            40% { transform: scaleX(0.75) scaleY(1.25); }
+            60% { transform: scaleX(1.15) scaleY(0.85); }
+            100% { transform: scale(1); }
+        }
+
+        /* Botón 14: Jelly */
+        .btn-14 {
+            background-color: #686de0;
+            border-radius: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-14:hover {
+            transform: scale(0.95);
+        }
+
+        /* Botón 15: Shake */
+        .btn-15 {
+            background-color: #7ed6df;
+            border-radius: 8px;
+        }
+
+        .btn-15:hover {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        /* Botón 16: Elevate */
+        .btn-16 {
+            background-color: #ff9ff3;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(255, 159, 243, 0.4);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .btn-16:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 20px rgba(255, 159, 243, 0.3);
+        }
+
+        /* Botón 17: Gradient Wave */
+        .btn-17 {
+            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 100%);
+            background-size: 200% auto;
+            border-radius: 50px;
+            animation: gradientWave 2s infinite linear;
+        }
+
+        @keyframes gradientWave {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Botón 18: Rotate Text */
+        .btn-18 {
+            background-color: #55efc4;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .btn-18:hover {
+            transform: rotateX(15deg) rotateY(15deg);
+        }
+
+        /* Botón 19: Bubble */
+        .btn-19 {
+            background-color: #a55eea;
+            border-radius: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-19:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #8854d0;
+            border-radius: 8px;
+            z-index: -1;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.4s;
+        }
+
+        .btn-19:hover:before {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        /* Botón 20: Light Speed */
+        .btn-20 {
+            background-color: #fc5c65;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .btn-20:after {
+            content: '🚀';
+            position: absolute;
+            top: 50%;
+            left: -30px;
+            transform: translateY(-50%);
+            transition: all 0.5s;
+        }
+
+        .btn-20:hover:after {
+            left: calc(100% + 5px);
+        }
+
+        /* Botón 21: Elastic Pulse */
+        .btn-21 {
+            background-color: #00b894;
+            border-radius: 8px;
+            transition: all 0.5s ease;
+        }
+
+        .btn-21:hover {
+            animation: elasticPulse 0.8s infinite;
+        }
+
+        @keyframes elasticPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Botón 22: Flip Vertical */
+        .btn-22 {
+            background-color: #6c5ce7;
+            perspective: 1000px;
+            border-radius: 8px;
+        }
+
+        .btn-22-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn-22:hover .btn-22-inner {
+            transform: rotateY(180deg);
+        }
+
+        .btn-22-front, .btn-22-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-22-back {
+            background-color: #4834d4;
+            transform: rotateY(180deg);
+        }
+
+        /* Botón 23: Metallic Shine */
+        .btn-23 {
+            background: linear-gradient(to right, #bdc3c7, #2c3e50);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-23:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -50%;
+            width: 50%;
+            height: 120%;
+            background: rgba(255,255,255,0.3);
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+        }
+
+        .btn-23:hover:before {
+            left: 120%;
+        }
+
+        /* Botón 24: Border Zoom */
+        .btn-24 {
+            background-color: #ffffff;
+            color: #0984e3;
+            border: 2px solid #0984e3;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-24:hover {
+            border-width: 5px;
+            color: #0984e3;
+            letter-spacing: 2px;
+        }
+
+        /* Botón 25: Splash */
+        .btn-25 {
+            background-color: #fd79a8;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-25:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255,255,255,0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .btn-25:hover:after {
+            animation: splash 0.8s ease-out;
+        }
+
+        @keyframes splash {
+            0% { transform: scale(0, 0); opacity: 1; }
+            100% { transform: scale(20, 20); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+/* Botón 26: Bounce */
+.btn-26 {
+    background-color: #e84393;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+.btn-26:hover {
+    animation: bounce 0.6s;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Botón 27: Fade */
+.btn-27 {
+    background-color: #00cec9;
+    border-radius: 8px;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+.btn-27:hover {
+    opacity: 0.6;
+}
+
+/* Botón 28: Rotate */
+.btn-28 {
+    background-color: #fab1a0;
+    border-radius: 8px;
+    transition: transform 0.4s ease;
+}
+.btn-28:hover {
+    transform: rotate(-10deg);
+}
+
+/* Botón 29: Swipe */
+.btn-29 {
+    background-color: #636e72;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+.btn-29:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+}
+.btn-29:hover:after {
+    left: 100%;
+}
+
+/* Botón 30: Zoom */
+.btn-30 {
+    background-color: #ffeaa7;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+.btn-30:hover {
+    transform: scale(1.1);
+}
+
+
+
+   
